@@ -2,7 +2,7 @@ Updating to new builds of CommandHelper can sometimes require updates to your sc
 
 --------------------------------------------------------------------------------------------------------------------------
 
-## [Spigot 1.14]
+## [Spigot 1.14.4]
 The following breaking changes exist:
 
 - Villager professions have completely changed.
@@ -12,7 +12,7 @@ The following breaking changes exist:
 - TIPPED_ARROW and LINGERING_POTION entity types no longer exist and will be converted to ARROW and SPLASH_POTION respectively.
 
 As always, if you used CHNaughty, you'll have to update again for new Minecraft versions:
-- CHNaughty: 3.11.0
+- CHNaughty: 3.11.2
 
 --------------------------------------------------------------------------------------------------------------------------
 
@@ -25,7 +25,8 @@ These extension builds are updated for changes made in CH build #3603, though ol
 - CHDiscord: 1.3.0 build #14
 - CHSpigot: 2.0.2 build #9
 - CHJavascript: 1.0.3 build #7
-- CHIRC: not available
+- CHServerCommunication: 0.0.4
+- CHIRC: 0.0.1 build #17
 
 --------------------------------------------------------------------------------------------------------------------------
 ## [CommandHelper 3.3.4]
@@ -54,9 +55,9 @@ NOTE: It is almost always recommended to use the latest builds unless you're usi
 - CHPerms: 3.0.1
 - CHDiscord: 1.3.0-SNAPSHOT
 - CHIRC: 0.0.1
-- CHServerCommunication: not updated
+- CHHTTPd: 0.0.3
+- CHServerCommunication: skipped this version
 - CHVotifierListener: not updated
-- CHHTTPd: not updated
 - LaterEvents: not updated
 - CHPex: not updated
 - CHLogblock: not updated
@@ -124,9 +125,9 @@ These extensions need to be updated to support CommandHelper 3.3.3 and Minecraft
 - CHSpigot: 2.0.0
 - CHCitizens: 1.1.7
 - CHVirtualChests: 1.0.6 (or use CH builtin virtual inventories)
-- CHNaughty: 3.10.2
+- CHNaughty: 3.10.3
 - CHWorldGuard: 1.1.1 (region_change event)
-- CHLogBlock in progress
+- CHLogBlock: in progress
 - CH-mcMMO: not updated
 
 -------------------------------------------------------------------------------------------------------------------------
