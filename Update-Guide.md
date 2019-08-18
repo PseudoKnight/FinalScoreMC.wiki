@@ -12,6 +12,7 @@ The following breaking changes exist:
 - TIPPED_ARROW and LINGERING_POTION entity types no longer exist and will be converted to ARROW and SPLASH_POTION respectively.
 
 As always, if you used CHNaughty, you'll have to update again for new Minecraft versions:
+
 - CHNaughty: 3.11.2
 
 --------------------------------------------------------------------------------------------------------------------------
@@ -31,6 +32,7 @@ These extension builds are updated for changes made in CH build #3603, though ol
 --------------------------------------------------------------------------------------------------------------------------
 ## [CommandHelper 3.3.4]
 All extensions must be updated to be compatible with CH 3.3.4. This is a list of extensions versions that are compatible with the changes made in CommandHelper.
+
 NOTE: It is almost always recommended to use the latest builds unless you're using old versions of MC, CH, or respective plugins.
 
 - CHVirtualChests: 1.0.7
@@ -40,7 +42,7 @@ NOTE: It is almost always recommended to use the latest builds unless you're usi
 - CHPlotSquared: 1.0.2
 - CHStargate: 2.0.2
 - CHGriefPrevention: 1.2.2
-- CHWorldGuard: 1.1.2 (region_change event only)
+- CHWorldGuard: 1.1.2 (this is for the region_change event only; see SKCompat for other functions)
 - CHNaughty: 3.10.3
 - CHDisguises: 0.0.2
 - CHFiles: 2.2.3
@@ -56,14 +58,16 @@ NOTE: It is almost always recommended to use the latest builds unless you're usi
 - CHDiscord: 1.3.0-SNAPSHOT
 - CHIRC: 0.0.1
 - CHHTTPd: 0.0.3
-- CHServerCommunication: skipped this version
+- CHLogblock: in progress
+- CHServerCommunication: skipped these builds
 - CHVotifierListener: not updated
 - LaterEvents: not updated
 - CHPex: not updated
-- CHLogblock: not updated
 
 --------------------------------------------------------------------------------------------------------------------------
-## [Spigot 1.13.2]
+## [Spigot 1.13.2 / CommandHelper 3.3.3]
+Updating to 1.13 is a major overhaul, and there was no easy way around this. Fallback behavior was created where reasonably possible to make the transition somewhat smoother, but this will still be a large undertaking.
+
 Block/item numeric ids are no longer guaranteed to be accurate and many material names are changed, though these will be temporarily supported as inputs to functions for some time. This has several consequences that you'll need to address in your scripts.
 
 #### Item Array Format Changes
@@ -104,13 +108,13 @@ This now matches vanilla and material names to be easier to use. SILVER is still
 Recipes now require a key to be added, where previously it was optional and randomly generated. This should just be a unique name describing the recipe you're adding. (eg. 'key': 'ice_to_packed_ice') Recipe ingredients, of course, should use item arrays instead of the string formats.
 
 #### CommandBlock Changes
-In addition the vanilla changes to commands, they no longer automatically process selectors for plugin commands. You will have to implement them yourself if you need this behavior. Though I'm thinking of creating an extension for this or something.
+In addition the vanilla changes to commands, they no longer automatically process selectors for plugin commands. You will have to implement them yourself if you need this behavior.
 
 #### Event Removals
-Tab_complete_chat is removed because clients no longer send these to the server. Player_prelogin_event is removed because it was deprecated in Bukkit due to syncing issues, and it's mostly redundant to player_login.
+The event tab_complete_chat is removed because clients no longer send these to the server. The event player_prelogin_event is removed because it was deprecated in Spigot due to syncing issues, and it's mostly redundant to player_login.
 
 #### Sound Changes
-Pre-1.9 sound names are all removed and some post 1.9 sounds have been updated to reflect 1.13. However, these will not cause scripts to fail. Instead, it will warn in the log and continue running. play_named_sound() always behaved like this, but silently. play_sound() will now simply warn you if the sound didn't play because the name is incorrect. You can refer the Minecraft wiki or this bukkit page for the complete list. You can also use reflect_pull('enum', 'Sound') to get the list in a script.
+Pre-1.9 sound names are all removed and some post 1.9 sounds have been updated to reflect 1.13. However, these will no longer cause play_sound() to throw an exception. Instead, it will warn in the log and continue running. play_named_sound() always behaved like this, but did so silently. play_sound() will now simply warn you if the sound didn't play because the name is incorrect. You can refer the Minecraft wiki or the Spigot documentation for the complete list. You can also use reflect_pull('enum', 'Sound') to get the list in a script.
 
 #### Event Data Changes
 The following events' prefilters, event data, and/or mutable data were updated: piston_retract, piston_extend, block_break, block_place, block_burn, block_ignite, block_from_to, block_dispense, block_grow, note_play, block_fade, item_despawn, item_spawn, item_drop, item_pickup, entity_change_block, entity_interact, inventory_click, inventory_drag, item_swap, player_interact, and vehicle_collide. While some of these are obvious or may not affect you, please refer to the event documentation to update your prefilters and which keys you're reading from. A common theme is "item" prefilters are changed to "itemname", and like "block" keys and prefilters, now use the material name instead of the item/block string format. (eg. "0:0") In a special case in player_interact, if you want to check if they didn't click a block, check where "block" equals null. These are sensible but extensive changes, so I may add a list here later. Searching for "data" in general or "item" in prefilters will help fix a lot of them.
@@ -132,14 +136,16 @@ These extensions need to be updated to support CommandHelper 3.3.3 and Minecraft
 
 -------------------------------------------------------------------------------------------------------------------------
 
-## [CommandHelper Build #3246]
+## [CommandHelper 3.3.2 - #3246]
+
 - CHAdvanced: will not be updated
+
 CHAdvanced no longer supports build 3246 or higher. The server_command event is now built into the CommandHelper core. The file list function can be replaced by CHFiles extension or equivalent.
 
 --------------------------------------------------------------------------------------------------------------------------
 
 ## [Spigot 1.12.1]
-CommandBlocks now call aliases without needing /runalias. So if you have an alias for a vanilla command and CommandBlocks that use the vanilla command, it may break. A manual fix is to add the "minecraft:" prefix to those commands in the affected CommandBlocks. (eg. /fill to /minecraft:fill) Note: this does NOT affect CommandBlocks that already use /runalias or vanilla commands that do not have aliases.
+CommandBlocks now call aliases without needing /runalias. So if you have an alias for a vanilla command and there are CommandBlocks that use the vanilla command, it may break. A manual fix is to add the "minecraft:" prefix to those commands in the affected CommandBlocks. (eg. /fill to /minecraft:fill) To be clear, this does NOT affect CommandBlocks that already use /runalias or vanilla commands that do not have aliases.
 
 --------------------------------------------------------------------------------------------------------------------------
 
