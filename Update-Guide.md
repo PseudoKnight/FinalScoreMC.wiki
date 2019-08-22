@@ -2,6 +2,14 @@ Updating to new builds of CommandHelper can sometimes require updates to your sc
 
 --------------------------------------------------------------------------------------------------------------------------
 
+## [CommandHelper 3.3.4 build #3766]
+These extension builds are updated for changes made in CH build #3766. Any extensions not listed here are not affected by these changes.
+
+- CHVirtualChests: 1.0.8
+- CHSpigot: 2.0.3
+
+--------------------------------------------------------------------------------------------------------------------------
+
 ## [Spigot 1.14.4]
 The following breaking changes exist:
 
