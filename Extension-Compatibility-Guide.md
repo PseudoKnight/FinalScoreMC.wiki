@@ -1,3 +1,4 @@
+This list is now out-dated for the most recent builds. Consult the build page or extension repo for the correct versions.
 --------------------------------------------------------------------------------------------------------------------------
 
 ## [CommandHelper 3.3.4 build #3766]
