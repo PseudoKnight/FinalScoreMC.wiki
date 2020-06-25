@@ -2,6 +2,16 @@ Updating to new builds of CommandHelper can sometimes require updates to your sc
 
 --------------------------------------------------------------------------------------------------------------------------
 
+## [Spigot 1.16.1]
+The following breaking changes exist:
+
+- PIG_ZOMBIE entity type was changed to ZOMBIFIED_PIGLIN. This matches the material change from ZOMBIE_PIGMAN_SPAWN_EGG to ZOMBIFIED_PIGLIN_SPAWN_EGG.
+- NETHER biome type was changed to NETHER_WASTES.
+
+The above changes will automatically convert (and warn) when setting (eg. spawn_entity('PIG_ZOMBIE')), but will break when reading in a comparison. (eg. entity_type() == 'PIG_ZOMBIE')
+
+--------------------------------------------------------------------------------------------------------------------------
+
 ## [Spigot 1.14.4]
 The following breaking changes exist:
 
